@@ -1,0 +1,15 @@
+# Open source file in read mode
+with open("source.txt", "r") as src_file:
+    lines = src_file.readlines()
+
+# Open destination file in write mode
+with open("odd_lines.txt", "w") as dest_file:
+
+    # Loop through lines with index
+    for index, line in enumerate(lines):
+
+        # Check if line number is odd (1-based counting)
+        if index % 2 == 0:  # 0,2,4... are odd lines
+            dest_file.write(line)
+
+print("Odd lines have been copied to 'odd_lines.txt'")
